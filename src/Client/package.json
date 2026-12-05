@@ -62,7 +62,7 @@
     "ignore-loader": "0.1.2",
     "license-webpack-plugin": "4.0.2",
     "mini-css-extract-plugin": "2.10.2",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "minimizer-webpack-plugin": "5.14.1",
     "parse5": "8.1.1",
     "picocolors": "1.1.1",
