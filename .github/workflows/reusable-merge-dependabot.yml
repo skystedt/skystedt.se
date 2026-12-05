@@ -1,0 +1,50 @@
+name: Reusable - Merge Dependabot
+
+on:
+  workflow_call:
+    secrets:
+      AUTO_MERGE_APP_CLIENT_ID:
+        description: Client ID of the GitHub App that merges, a Dependabot secret since workflows triggered by Dependabot only read those
+        required: true
+      AUTO_MERGE_APP_PRIVATE_KEY:
+        description: Private key of the GitHub App that merges, a Dependabot secret since workflows triggered by Dependabot only read those
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  merge:
+    name: Merge
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+
+      - name: Dependabot Group
+        id: group
+        uses: ./.github/composite/dependabot-group
+
+      - name: Create App Token
+        id: token
+        if: steps.group.outputs.auto-merge == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # 3.4.0
+        with:
+          client-id: ${{ secrets.AUTO_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write # the merged updates change workflow files
+
+      - name: Merge
+        if: steps.group.outputs.auto-merge == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }} # not github.token, a merge made with it would not trigger push-main.yml or pull-request-closed.yml
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GROUP: ${{ steps.group.outputs.group }}
+        run: |
+          # --match-head-commit refuses the merge when the branch moved past the commit CI passed on
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$HEAD_SHA"
+          echo "Merged $HEAD_SHA for the $GROUP group"
