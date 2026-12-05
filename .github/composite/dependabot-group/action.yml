@@ -25,7 +25,7 @@ runs:
       run: |
         AUTO_MERGE=false
         case "$GROUP" in
-          *"|auto-merge") AUTO_MERGE=true ;; # quoted, an unquoted | separates alternative patterns
+          *-auto-merge | *"|auto-merge") AUTO_MERGE=true ;; # Dependabot reports the | in dependabot.yml as -, the | is matched in case that changes
         esac
         echo "auto-merge=$AUTO_MERGE" >> "$GITHUB_OUTPUT"
         echo "Dependabot group: ${GROUP:-none}, auto-merge: $AUTO_MERGE"
