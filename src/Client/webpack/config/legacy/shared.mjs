@@ -55,7 +55,7 @@ export default {
           /** @type {CssnanoOptions} */
           ({
             /* cssnano */
-            preset: 'default'
+            browserslist: { env: 'all' }
           })
         ]
       })
