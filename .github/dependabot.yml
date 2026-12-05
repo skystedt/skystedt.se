@@ -11,20 +11,20 @@ updates:
     cooldown:
       default-days: 0
     groups:
-      github-actions-approve:
+      github-actions|auto-merge:
         patterns:
           - "actions/*"
           - "dependabot/fetch-metadata"
         update-types:
           - minor
           - patch
-      codeql-approve:
+      codeql|auto-merge:
         patterns:
           - "github/codeql-action/*"
         update-types:
           - minor
           - patch
-      claude-code-action-approve:
+      claude-code-action|auto-merge:
         patterns:
           - "anthropics/claude-code-action"
         update-types:

@@ -19,7 +19,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      approve: ${{ steps.group.outputs.approve }}
+      auto-merge: ${{ steps.group.outputs.auto-merge }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
@@ -31,7 +31,7 @@ jobs:
   ai_review_local:
     name: AI Review Local
     needs: dependabot_group
-    if: ${{ !cancelled() && needs.dependabot_group.outputs.approve != 'true' }} # groups tagged for approval are not reviewed
+    if: ${{ !cancelled() && needs.dependabot_group.outputs.auto-merge != 'true' }} # groups tagged for auto-merge are not reviewed
     permissions:
       actions: read
       contents: read
