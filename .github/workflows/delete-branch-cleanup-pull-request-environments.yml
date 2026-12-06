@@ -1,0 +1,21 @@
+name: Delete Branch - Cleanup PR Environments
+
+# shared with schedule-cleanup-pull-request-environments.yml, a newer pending sweep replaces an older one since it covers the same environments
+concurrency:
+  group: cleanup-pull-request-environments
+  cancel-in-progress: false
+
+on:
+  delete: # unlike pull-request-closed.yml, also runs when the PR was closed with a merge conflict
+
+permissions: {} # permissions are specified on each job
+
+jobs:
+  cleanup:
+    name: Cleanup PR Environments
+    if: github.event.ref_type == 'branch'
+    permissions:
+      id-token: write
+      pull-requests: read
+    uses: ./.github/workflows/reusable-cleanup-pull-request-environments.yml
+    secrets: inherit
