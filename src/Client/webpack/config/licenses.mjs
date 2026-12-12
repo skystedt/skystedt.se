@@ -1,4 +1,4 @@
-// cSpell:ignore unfetch, cfgsync
+// cSpell:ignore unfetch, cfgsync, osplugin
 
 import unfetch from 'unfetch/package.json' with { type: 'json' };
 import licenses from '../../licenses.json' with { type: 'json' };
@@ -49,6 +49,7 @@ export const licenseOverrides = {
   files: {
     'unfetch-polyfill': { module: '.', file: 'LICENSE.md' },
     '@microsoft/applicationinsights-cfgsync-js': { module: '@microsoft/applicationinsights-web', file: 'LICENSE' },
+    '@microsoft/applicationinsights-osplugin-js': { module: '@microsoft/applicationinsights-web', file: 'LICENSE' },
     '@microsoft/dynamicproto-js': { module: '@microsoft/applicationinsights-web', file: 'LICENSE' }
   },
   versions: {
