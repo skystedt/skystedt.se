@@ -9,7 +9,7 @@ import webpack from 'webpack';
 import { SubresourceIntegrityPlugin } from 'webpack-subresource-integrity';
 import { polyfillCorejs, polyfillCorejsModern } from '../../../babel.config.mjs';
 import RendererImplementation from '../../../src/renderers/renderer-implementation.mjs';
-import BuildInfo from '../../build-info.mjs';
+import BuildInfo, { browserslistBrowsers } from '../../build-info.mjs';
 import { dir, rendererPath } from '../../dir.mjs';
 import CreateFilePlugin from '../../plugins/create-file-plugin.mjs';
 import CspHashesHtmlWebpackPlugin from '../../plugins/html/csp-hashes-html-webpack-plugin.mjs';
@@ -41,8 +41,8 @@ const HtmlInlineCssWebpackPlugin = /** @type {typeof _HtmlInlineCssWebpackPlugin
 );
 
 /** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
-/** @import { Options as CssnanoOptions } from 'cssnano' */
-/** @import { Options as HtmlMinifierTerserOptions } from 'html-minifier-terser' */
+
+/** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
 
 /** @typedef {{ [directive: string]: string | string[] }} CspPolicy */
 let /** @type {CspPolicy | undefined} */ cspPolicy;
@@ -87,7 +87,7 @@ export default {
     minimizer: [
       new MinimizerPlugin({
         test: [/\.m?js$/i, /\.css$/i],
-        minify: [MinimizerPlugin.terserMinify, MinimizerPlugin.cssnanoMinify],
+        minify: [MinimizerPlugin.terserMinify, webpack.css.cssMinify],
         extractComments: false, // don't extract comments to a separate LICENSE file, license-webpack-plugin handles licenses
         minimizerOptions: [
           /** @type {TerserMinifyOptions} */
@@ -99,10 +99,10 @@ export default {
               preamble: licensePreamble
             }
           }),
-          /** @type {CssnanoOptions} */
+          /** @type {CssMinifyOptions} */
           ({
-            /* cssnano */
-            browserslist: { env: 'all' }
+            /* webpack css */
+            environment: { browsers: browserslistBrowsers('all') }
           })
         ]
       })
