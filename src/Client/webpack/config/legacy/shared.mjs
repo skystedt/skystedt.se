@@ -1,7 +1,7 @@
 import MinimizerPlugin from 'minimizer-webpack-plugin';
 import webpack from 'webpack';
 import RendererImplementation from '../../../src/renderers/renderer-implementation.mjs';
-import BuildInfo from '../../build-info.mjs';
+import BuildInfo, { browserslistBrowsers } from '../../build-info.mjs';
 import { dir, rendererPath } from '../../dir.mjs';
 import LicenseWebpackPluginWrapper from '../../plugins/license-webpack-plugin-wrapper.mjs';
 import ThrowOnUnnamedChunkPlugin from '../../plugins/throw-on-unnamed-chunk-plugin.mjs';
@@ -16,7 +16,8 @@ import {
 } from '../licenses.mjs';
 
 /** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
-/** @import { Options as CssnanoOptions } from 'cssnano' */
+
+/** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
 
 /** @type {webpack.Configuration} */
 export default {
@@ -40,7 +41,7 @@ export default {
     minimizer: [
       new MinimizerPlugin({
         test: [/\.m?js$/i, /\.css$/i],
-        minify: [MinimizerPlugin.terserMinify, MinimizerPlugin.cssnanoMinify],
+        minify: [MinimizerPlugin.terserMinify, webpack.css.cssMinify],
         extractComments: false, // don't extract comments to a separate LICENSE file, license-webpack-plugin handles licenses
         minimizerOptions: [
           /** @type {TerserMinifyOptions} */
@@ -52,10 +53,10 @@ export default {
               preamble: licensePreamble
             }
           }),
-          /** @type {CssnanoOptions} */
+          /** @type {CssMinifyOptions} */
           ({
-            /* cssnano */
-            preset: 'default'
+            /* webpack css */
+            environment: { browsers: browserslistBrowsers('all') }
           })
         ]
       })
