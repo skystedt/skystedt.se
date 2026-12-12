@@ -101,6 +101,7 @@
     }
   },
   "resolutions": {
-    "@npmcli/arborist/minimatch": "11.x"
+    "@npmcli/arborist/minimatch": "11.x",
+    "css-select/css-what": "8.x"
   }
 }
