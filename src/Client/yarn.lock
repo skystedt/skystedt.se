@@ -2472,53 +2472,53 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-analytics-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-analytics-js@npm:3.4.6"
+"@microsoft/applicationinsights-analytics-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-analytics-js@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/9eb78f4268a75da3146e56bd3f6364d4b0b13e2e1afae42fa6644017da4b9756df16e8cfb6ff16b56c942af8a4209ada1a991a7adfbe0715ad1a5378cc3a3858
+  checksum: 10c0/d0801c4b8efb7f5bfaa0eed0b812f178d2777bc88b0b902984f34e1f12848e3d99d1483e0a85ca3d0f92ab7a962a60857e1f25d2445c64c9c3ec43404e9978b8
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-cfgsync-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-cfgsync-js@npm:3.4.6"
+"@microsoft/applicationinsights-cfgsync-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-cfgsync-js@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-async": "npm:>= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/3f0343ae183e776e774949bae9067fa6496a0667eee173a1313e008bd54beb1603db28cb30fa22d111bee69a37160e63d3e6c9241fa4c7549be07e34acd61a37
+  checksum: 10c0/b8afd7004d73e1cfe3562395ed9c06d5b1dcacc245ef8b5848f8555a02ece793acedf39c91e66337e4d4e72b20cf9e6c113bc18834045c36b9fca35f03a92297
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-channel-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-channel-js@npm:3.4.6"
+"@microsoft/applicationinsights-channel-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-channel-js@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-async": "npm:>= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/b072ffcc51265460104c8ec991d4273c249b251b6a0e1ce87e5cf4a4405113661146e620cb2b990549d63a18b58f6e11472430a692517348e95e79f115b70fce
+  checksum: 10c0/5b3b4851e7b3f4d552051aa8949145eb5889fd21270a145bbc7c289ffb7f4e341c3b2f5631618f5f180833dfbd4564e288eb1ec1015519ef929c4055908e319d
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-core-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-core-js@npm:3.4.6"
+"@microsoft/applicationinsights-core-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-core-js@npm:3.4.7"
   dependencies:
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
@@ -2526,36 +2526,49 @@ __metadata:
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/dba0b3338b809d97bb5f35b397de8f89c84e46ea7c5019db590dd4fb9012c5886746fdc3fd824f90deff8d837087aa5465610ed9e6c314093d45ebcc6d22ba96
+  checksum: 10c0/310cbb80d60dd954b7ce6e1a9935be78059d2edbc15a022a7c9854c4e76f24b1118b042a078692050841bb7f6c390822f7a835bd756ec5c107584310711a5de2
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-dependencies-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-dependencies-js@npm:3.4.6"
+"@microsoft/applicationinsights-dependencies-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-dependencies-js@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-async": "npm:>= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/10e447642990f3c5d59bde121d11be8684ceccfbc01c2386b5463e3e28502dcacceab6daec656a4a37a40e006714e6e40277552ae7016f1a3715faa37dd5d2c2
+  checksum: 10c0/ae3ce6ca32cc6e6d45a10978b153bbf8864fa08f24a91622b5b76c347595f2d05ab290364b690f3771dc32dafcaeb29a7560daca58f1f8e5e1c42ce87e3a6ea1
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-properties-js@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-properties-js@npm:3.4.6"
+"@microsoft/applicationinsights-osplugin-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-osplugin-js@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-shims": "npm:3.0.1"
+    "@microsoft/dynamicproto-js": "npm:^2.0.3"
+    "@nevware21/ts-async": "npm:>= 0.5.5 < 0.6.0"
+    "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
+  checksum: 10c0/ff73c60278e20780c0e5881757ebb6da5b990d6d19bdae4d8597f697737e253273cf68620dcb8923717abb5ad9ff42e4af5b94aaba894264aeef18ca65e822dc
+  languageName: node
+  linkType: hard
+
+"@microsoft/applicationinsights-properties-js@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-properties-js@npm:3.4.7"
+  dependencies:
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/f457022de6a0ad02ec7f0e7200a59b5ff022b45c75f3dbb7f968369ddfc11bd9586a96ca62ced09033b97264997fab877f0824a34804b6e7c8362d2555a7715d
+  checksum: 10c0/0b603631d98503428b86b7e74f9e4072e559e7e058d792a20cc3d1cd668ffd077d94d0f80a884f3d687a59575af5b6e7b6efc91e33cabfd740b0105d599bea29
   languageName: node
   linkType: hard
 
@@ -2568,23 +2581,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/applicationinsights-web@npm:3.4.6":
-  version: 3.4.6
-  resolution: "@microsoft/applicationinsights-web@npm:3.4.6"
+"@microsoft/applicationinsights-web@npm:3.4.7":
+  version: 3.4.7
+  resolution: "@microsoft/applicationinsights-web@npm:3.4.7"
   dependencies:
-    "@microsoft/applicationinsights-analytics-js": "npm:3.4.6"
-    "@microsoft/applicationinsights-cfgsync-js": "npm:3.4.6"
-    "@microsoft/applicationinsights-channel-js": "npm:3.4.6"
-    "@microsoft/applicationinsights-core-js": "npm:3.4.6"
-    "@microsoft/applicationinsights-dependencies-js": "npm:3.4.6"
-    "@microsoft/applicationinsights-properties-js": "npm:3.4.6"
+    "@microsoft/applicationinsights-analytics-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-cfgsync-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-channel-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-core-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-dependencies-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-osplugin-js": "npm:3.4.7"
+    "@microsoft/applicationinsights-properties-js": "npm:3.4.7"
     "@microsoft/applicationinsights-shims": "npm:3.0.1"
     "@microsoft/dynamicproto-js": "npm:^2.0.3"
     "@nevware21/ts-async": "npm:>= 0.5.5 < 0.6.0"
     "@nevware21/ts-utils": "npm:>= 0.14.0 < 2.x"
   peerDependencies:
     tslib: ">= 1.0.0"
-  checksum: 10c0/0319ec0c4a1a2f43ba9df49eb22c43dc99b4230856a7e17e1590a17e9fe54deb0173da21f5dee798beac5769b5435e28766f6aa28adca3cb31b95b23468abf5b
+  checksum: 10c0/27f66bb4ac27ede2ecc2e7d890c564f82ce4a796e6ec554e1d74d19bd0b7bc9a70ac9dda70e4259fb51d5f40c8f3c6739d98c2d7451fa604ffe3fd5b1be3456e
   languageName: node
   linkType: hard
 
@@ -8967,7 +8981,7 @@ __metadata:
     "@babel/preset-env": "npm:8.1.5"
     "@babel/runtime": "npm:8.1.7"
     "@eslint-community/eslint-plugin-eslint-comments": "npm:4.8.1"
-    "@microsoft/applicationinsights-web": "npm:3.4.6"
+    "@microsoft/applicationinsights-web": "npm:3.4.7"
     "@npmcli/arborist": "npm:10.0.5"
     "@stylistic/eslint-plugin": "npm:6.1.0"
     "@types/bytes": "npm:3.1.7"
