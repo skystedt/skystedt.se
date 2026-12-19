@@ -24,7 +24,8 @@ const LogTypes = {
   log: { prefix: ' '.repeat(4), threshold: LogLevels.log }
 };
 
-const CLEAR_LINE = '\u{1B}[2K\r';
+const ESCAPE = '\u{1B}';
+const CLEAR_LINE = `${ESCAPE}[2K\r`;
 
 // The dev server is shared by all compilers of a MultiCompiler
 const SharedLoggers = new Set(['webpack-dev-server', 'webpack-dev-middleware']);

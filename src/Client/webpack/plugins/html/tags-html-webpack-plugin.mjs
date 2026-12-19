@@ -104,7 +104,7 @@ export default class TagsHtmlWebpackPlugin {
 
     /** @type {DirectoryEntry[]} */
     const entries = await new Promise((resolve, reject) => {
-      readdir(dir, { withFileTypes: true }, (error, result) => (error ? reject(error) : resolve(result ?? [])));
+      readdir(dir, { withFileTypes: true }, (error, result = []) => (error ? reject(error) : resolve(result)));
     });
 
     const files = await Promise.all(
