@@ -1,4 +1,5 @@
 import { LicenseWebpackPlugin } from 'license-webpack-plugin';
+import fs from 'node:fs';
 import path from 'node:path';
 import spdxSatisfies from 'spdx-satisfies';
 import webpack from 'webpack';
@@ -92,17 +93,23 @@ export default class LicenseWebpackPluginWrapper {
      * @returns {void}
      */
     const register = (module) => {
-      const resolved = /** @type {webpack.NormalModule} */ (module).resourceResolveData;
-      const directory = resolved?.descriptionFileRoot;
-      const name = resolved?.descriptionFileData?.name;
-      if (!directory || typeof name !== 'string' || registered.has(name)) {
+      const resolvedPath = /** @type {webpack.NormalModule} */ (module).resourceResolveData?.path;
+      const file = resolvedPath && path.resolve(resolvedPath);
+      if (!file || !file.startsWith(nodeModulesDirectory + path.sep)) {
         return;
       }
-      if (!path.resolve(directory).startsWith(nodeModulesDirectory)) {
+      const bundledPackage = LicenseWebpackPluginWrapper.#findPackage(file, nodeModulesDirectory);
+      if (!bundledPackage) {
+        compilation.errors.push(
+          new Error(`${LicenseWebpackPluginWrapper.name}: No package.json with a name found for bundled file: ${file}`)
+        );
         return;
       }
-      registered.add(name);
-      this.#additionalModules.push({ name, directory });
+      if (registered.has(bundledPackage.name)) {
+        return;
+      }
+      registered.add(bundledPackage.name);
+      this.#additionalModules.push(bundledPackage);
     };
 
     for (const chunk of compilation.chunks) {
@@ -114,6 +121,30 @@ export default class LicenseWebpackPluginWrapper {
         }
       }
     }
+  }
+
+  /**
+   * The nearest package.json can be a nested one without a name (e.g. only setting "type"),
+   * so this walks up to the first one with a name, which is the same rule as the plugin uses,
+   * but stops at the closest node_modules, since anything above it belongs to another package
+   * @param {string} file has to be inside nodeModulesDirectory
+   * @param {string} nodeModulesDirectory
+   * @returns {AdditionalModules[number] | undefined}
+   */
+  static #findPackage(file, nodeModulesDirectory) {
+    const nodeModulesName = path.basename(nodeModulesDirectory);
+    let directory = path.dirname(file);
+    while (path.basename(directory) !== nodeModulesName) {
+      const packageJsonPath = path.resolve(directory, 'package.json');
+      if (fs.existsSync(packageJsonPath)) {
+        const { name } = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
+        if (name) {
+          return { name, directory };
+        }
+      }
+      directory = path.dirname(directory);
+    }
+    return undefined;
   }
 
   /**
