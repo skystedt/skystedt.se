@@ -55,11 +55,12 @@ runs:
           BASELINE_SOURCE="$BASELINE_REF (rescanned)"
         else
           STATUS=0
+          # A dismissed alert keeps its state when it's fixed, only fixed_at shows it
           ALERTS=$(gh api --paginate -X GET "repos/$GITHUB_REPOSITORY/code-scanning/alerts" \
             -f ref="$BASELINE_REF" \
             -f tool_name="$TOOL_NAME" \
             -f per_page=100 \
-            --jq '.[] | select(.state != "fixed") | {rule: .rule.id, path: (.most_recent_instance.location.path // "")}') || STATUS=$?
+            --jq '.[] | select(.state != "fixed" and (.state != "dismissed" or .fixed_at == null)) | {rule: .rule.id, path: (.most_recent_instance.location.path // "")}') || STATUS=$?
           if [ "$STATUS" != "0" ]; then
             echo "::warning::Unable to read the code scanning alerts of $BASELINE_REF for $TOOL_NAME, treating every finding as new"
             ALERTS=""
