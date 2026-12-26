@@ -40,7 +40,7 @@
     "bytes": "3.1.2",
     "css-loader": "7.1.5",
     "datauri": "4.1.0",
-    "diff": "9.0.0",
+    "diff": "10.0.1",
     "enhanced-resolve": "5.27.3",
     "eslint": "10.17.0",
     "eslint-config-airbnb-base": "15.0.0",
