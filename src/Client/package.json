@@ -78,7 +78,7 @@
     "typescript": "7.1.2",
     "update-browserslist-db": "1.4.0",
     "webpack": "5.114.1",
-    "webpack-cli": "7.3.3",
+    "webpack-cli": "8.0.0",
     "webpack-dev-server": "6.4.1",
     "webpack-merge": "6.0.1",
     "webpack-subresource-integrity": "5.1.0"
