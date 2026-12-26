@@ -1921,7 +1921,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.11":
+"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.13":
   version: 1.2.14
   resolution: "@es-joy/jsdoccomment@npm:1.2.14"
   dependencies:
@@ -2084,10 +2084,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/nonrecursive-glob-match@npm:^1.1.11, @isaacs/nonrecursive-glob-match@npm:^1.1.8":
+"@isaacs/nonrecursive-glob-match@npm:^1.1.11":
   version: 1.1.11
   resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.11"
   checksum: 10c0/8cd13bb1dc8c2e63bc17fa04e61b35ebe87730ebf33242e92db7967df9b5b569d5256c176045da6f89bd368fa6b65af07d3b81bf1907f23ca250280037504277
+  languageName: node
+  linkType: hard
+
+"@isaacs/nonrecursive-glob-match@npm:^1.1.13":
+  version: 1.1.13
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.13"
+  checksum: 10c0/624c1af528535551a41afb877e677a2068e492fb65ed1209479d03bca11141ab7dc7a19fd567d9dc25332cdc142a8ef80dca9dec61c5c6bf8565667c2e758227
   languageName: node
   linkType: hard
 
@@ -2905,11 +2912,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stylistic/eslint-plugin@npm:6.1.0":
-  version: 6.1.0
-  resolution: "@stylistic/eslint-plugin@npm:6.1.0"
+"@stylistic/eslint-plugin@npm:6.1.1":
+  version: 6.1.1
+  resolution: "@stylistic/eslint-plugin@npm:6.1.1"
   dependencies:
-    "@eslint-community/eslint-utils": "npm:^4.10.1"
     "@typescript-eslint/types": "npm:^8.74.0"
     "@typescript-eslint/visitor-keys": "npm:^8.74.0"
     espree: "npm:^11.2.0"
@@ -2922,7 +2928,7 @@ __metadata:
       optional: true
     oxlint:
       optional: true
-  checksum: 10c0/4f726b44e3c74ed7ec3f66cf84405ebe5c02f74e94680dee7a4e84dfe52831814b275e9225dde5df059b5dd1516506c17be84a7c156f2c7d1d4cca9ac48c59fe
+  checksum: 10c0/dd342effb2fa21de6957e7d3019853410811dd837d30bba617840123efb0b5e8d0892819d8ed8d445e11f9764845656a2910462cd90cab4714977e41b1ef6ade
   languageName: node
   linkType: hard
 
@@ -3968,7 +3974,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"baseline-browser-mapping@npm:^2.11.37, baseline-browser-mapping@npm:^2.11.45":
+"baseline-browser-mapping@npm:^2.11.45":
   version: 2.11.46
   resolution: "baseline-browser-mapping@npm:2.11.46"
   bin:
@@ -4031,7 +4037,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^5.0.12, brace-expansion@npm:^5.1.6":
+"brace-expansion@npm:^5.1.6":
   version: 5.1.6
   resolution: "brace-expansion@npm:5.1.6"
   dependencies:
@@ -4049,22 +4055,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"browserslist@npm:4.29.6":
-  version: 4.29.6
-  resolution: "browserslist@npm:4.29.6"
-  dependencies:
-    baseline-browser-mapping: "npm:^2.11.37"
-    caniuse-lite: "npm:^1.0.30001826"
-    electron-to-chromium: "npm:^1.5.486"
-    node-releases: "npm:^2.0.64"
-    update-browserslist-db: "npm:^1.4.0"
-  bin:
-    browserslist: cli.js
-  checksum: 10c0/ee0469b488aa66af1b97bb1042eadcca06f6c4823358a9eb3da8dd567b28aeccf3e5c8e58ebbf0cbada2af98df5f60b37d82ca555a1529216ba94aa8518133ec
-  languageName: node
-  linkType: hard
-
-"browserslist@npm:^4.0.0, browserslist@npm:^4.24.0, browserslist@npm:^4.25.2, browserslist@npm:^4.28.1, browserslist@npm:^4.29.1, browserslist@npm:^4.29.3, browserslist@npm:^4.29.5, browserslist@npm:^4.29.6":
+"browserslist@npm:4.30.0, browserslist@npm:^4.0.0, browserslist@npm:^4.24.0, browserslist@npm:^4.25.2, browserslist@npm:^4.28.1, browserslist@npm:^4.29.1, browserslist@npm:^4.29.3, browserslist@npm:^4.29.5, browserslist@npm:^4.29.6":
   version: 4.30.0
   resolution: "browserslist@npm:4.30.0"
   dependencies:
@@ -4206,7 +4197,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.0, caniuse-lite@npm:^1.0.30001826, caniuse-lite@npm:^1.0.30001828, caniuse-lite@npm:^1.0.30001835":
+"caniuse-lite@npm:^1.0.0, caniuse-lite@npm:^1.0.30001828, caniuse-lite@npm:^1.0.30001835":
   version: 1.0.30001835
   resolution: "caniuse-lite@npm:1.0.30001835"
   checksum: 10c0/e471c4c5becc8e4d9c2339ca024c5a190a6dcbb092d91b07f2e444d4df0cc9006b482c395e7f16a3650176ce1bb7e285348797d7191d32487ddd69d0b13af95b
@@ -4315,7 +4306,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"colord@npm:^2.11.0, colord@npm:^2.13.0":
+"colord@npm:^2.11.0, colord@npm:^2.14.1":
   version: 2.14.1
   resolution: "colord@npm:2.14.1"
   checksum: 10c0/3c6f000932dbe06dbe0c08d331802db8f69a04a4d9dd488a643f3880d0344e3a675a9c6b294fe1b8a6752c3dc85998d7084fea9b13c64be385764552710c5ce3
@@ -4816,7 +4807,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron-to-chromium@npm:^1.5.486, electron-to-chromium@npm:^1.5.513":
+"electron-to-chromium@npm:^1.5.513":
   version: 1.5.515
   resolution: "electron-to-chromium@npm:1.5.515"
   checksum: 10c0/545ffb14cb1e6f2f4f595ca0f8d949a12f18b71a74d68e2650636a7ccca0f8ff0648c63305cebbd541a07a4c302679b026f5b67effc28e9916e3064a0f65f45f
@@ -5060,9 +5051,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-import-x@npm:4.20.3":
-  version: 4.20.3
-  resolution: "eslint-plugin-import-x@npm:4.20.3"
+"eslint-plugin-import-x@npm:4.20.4":
+  version: 4.20.4
+  resolution: "eslint-plugin-import-x@npm:4.20.4"
   dependencies:
     cjs-module-lexer: "npm:^2.2.1"
     comment-parser: "npm:^1.4.1"
@@ -5086,16 +5077,16 @@ __metadata:
       optional: true
     eslint-import-resolver-node:
       optional: true
-  checksum: 10c0/14bf69cc1c79512bbe84a9d3d2e02a4c59c561c3559fceb339dfe04f739acbd21314158ca5f612dafc561b19235c32e2d4d4f0db2ca6ea3eee2abc3c4498c550
+  checksum: 10c0/1c2942ee44bf01eb369c93921d9e0dd30503ede3a205499579fd5c74bb6b39466f236a07540f44691049a42a95557104b42dc5bb1a4a6bc4fa550c7e47d6a30c
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.8.7":
-  version: 65.8.7
-  resolution: "eslint-plugin-jsdoc@npm:65.8.7"
+"eslint-plugin-jsdoc@npm:65.10.1":
+  version: 65.10.1
+  resolution: "eslint-plugin-jsdoc@npm:65.10.1"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
-    "@es-joy/jsdoccomment": "npm:~1.2.11"
+    "@es-joy/jsdoccomment": "npm:~1.2.13"
     "@es-joy/resolve.exports": "npm:1.2.0"
     "@typescript-eslint/utils": "npm:^8.74.0"
     are-docs-informative: "npm:^0.1.1"
@@ -5116,7 +5107,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/c5eba71d5ade4f41c3963f569f8a6a90205df05086607cbe253433bef0e0a652ec5b9d094df8f40846b9992611b47c5c2b9814da618970a50d60fa152bf71dbe
+  checksum: 10c0/b9ce8e52e6cdfa884a9bd95b6dd5d39ec691a50ec02e8c1f7b21129776d7dad3c7ad958cd822b44b00ef11d120fa7edc30fdec8a833aa02664c5f9d20e3f31a8
   languageName: node
   linkType: hard
 
@@ -5710,10 +5701,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:17.15.0":
-  version: 17.15.0
-  resolution: "globals@npm:17.15.0"
-  checksum: 10c0/c1999d652518ee87f669ca409cfa136be56eba954a5a88be76c4612bd6aa482746c50a67389904da05e20ca00fe432233989c91fb7724fff3ac26ba4e06eb20e
+"globals@npm:17.15.1, globals@npm:^17.12.0, globals@npm:^17.14.0":
+  version: 17.15.1
+  resolution: "globals@npm:17.15.1"
+  checksum: 10c0/6b2c5e6495cfb2fbf22c4e72d0f947a84085868caf06f7dc366f25882324482f1eecccc211a9d75e01d8e6831aae9462fd4e345ae51845d8cb5aa828fc39f753
   languageName: node
   linkType: hard
 
@@ -5721,13 +5712,6 @@ __metadata:
   version: 15.15.0
   resolution: "globals@npm:15.15.0"
   checksum: 10c0/f9ae80996392ca71316495a39bec88ac43ae3525a438b5626cd9d5ce9d5500d0a98a266409605f8cd7241c7acf57c354a48111ea02a767ba4f374b806d6861fe
-  languageName: node
-  linkType: hard
-
-"globals@npm:^17.12.0, globals@npm:^17.14.0":
-  version: 17.15.1
-  resolution: "globals@npm:17.15.1"
-  checksum: 10c0/6b2c5e6495cfb2fbf22c4e72d0f947a84085868caf06f7dc366f25882324482f1eecccc211a9d75e01d8e6831aae9462fd4e345ae51845d8cb5aa828fc39f753
   languageName: node
   linkType: hard
 
@@ -6049,7 +6033,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore@npm:^7.0.14, ignore@npm:^7.0.5":
+"ignore@npm:^7.0.18, ignore@npm:^7.0.5":
   version: 7.0.18
   resolution: "ignore@npm:7.0.18"
   checksum: 10c0/7aaf2c46f9cc1f5324025e649dddb523c831ed7b0d24c7559b46e6c44cd950b411d362d443cdc6834987bb0a6574ef44c4bee23b587d55b698cbc69ea37dcfb7
@@ -6716,13 +6700,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:11.0.19":
-  version: 11.0.19
-  resolution: "minimatch@npm:11.0.19"
+"minimatch@npm:11.0.27":
+  version: 11.0.27
+  resolution: "minimatch@npm:11.0.27"
   dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
-    brace-expansion: "npm:^5.0.12"
-  checksum: 10c0/1af3f2a65a4cf938ce5b27c93c7dbcdf9ad8725031486809b2313af0ec0c1ea50e3bae3f0b48b61b670eb9c1d5807975f8e6f86194a45f00d8eba6042fe9e76d
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.13"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/91314bc21e5fe08565c1def06e0067018859c50eee7d512ba7c0c8cf97bb40f455fdc6279fddb26466b52577196b82693dc292a6214a180985bff11422ad5e66
   languageName: node
   linkType: hard
 
@@ -6963,7 +6947,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-releases@npm:^2.0.64, node-releases@npm:^2.0.70":
+"node-releases@npm:^2.0.70":
   version: 2.0.71
   resolution: "node-releases@npm:2.0.71"
   checksum: 10c0/858f5ae67acdf09b890d0cac3183dda66724fd77385cec09c6c8713f7ef6e0d9777a8dfb1c789a47741801ecf3c1aa2ca4bf05bc2244e1c4ba604ecae53004bf
@@ -7925,7 +7909,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:8.5.35, postcss@npm:^8.4.40, postcss@npm:^8.5.34":
+"postcss@npm:8.5.35, postcss@npm:^8.4.40, postcss@npm:^8.5.35":
   version: 8.5.35
   resolution: "postcss@npm:8.5.35"
   dependencies:
@@ -8508,12 +8492,12 @@ __metadata:
     "@eslint-community/eslint-plugin-eslint-comments": "npm:4.8.1"
     "@microsoft/applicationinsights-web": "npm:3.4.8"
     "@npmcli/arborist": "npm:10.0.5"
-    "@stylistic/eslint-plugin": "npm:6.1.0"
+    "@stylistic/eslint-plugin": "npm:6.1.1"
     "@types/bytes": "npm:3.1.7"
     "@types/node": "npm:26.6.12"
     babel-loader: "npm:10.1.1"
     babel-plugin-polyfill-corejs3: "npm:1.0.0"
-    browserslist: "npm:4.29.6"
+    browserslist: "npm:4.30.0"
     bytes: "npm:3.1.2"
     core-js: "npm:3.52.0"
     css-loader: "npm:7.1.5"
@@ -8526,21 +8510,21 @@ __metadata:
     eslint-config-prettier: "npm:10.2.0"
     eslint-import-resolver-typescript: "npm:4.4.6"
     eslint-plugin-compat: "npm:7.0.2"
-    eslint-plugin-import-x: "npm:4.20.3"
-    eslint-plugin-jsdoc: "npm:65.8.7"
+    eslint-plugin-import-x: "npm:4.20.4"
+    eslint-plugin-jsdoc: "npm:65.10.1"
     eslint-plugin-n: "npm:18.6.0"
     eslint-plugin-promise: "npm:7.3.0"
     eslint-plugin-security: "npm:4.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     eslint-plugin-unicorn: "npm:81.0.2"
     eslint-webpack-plugin: "npm:6.0.0"
-    globals: "npm:17.15.0"
+    globals: "npm:17.15.1"
     html-inline-css-webpack-plugin: "npm:1.11.2"
     html-webpack-plugin: "npm:5.6.8"
     ignore-loader: "npm:0.1.2"
     license-webpack-plugin: "npm:4.0.2"
     mini-css-extract-plugin: "npm:2.10.2"
-    minimatch: "npm:11.0.19"
+    minimatch: "npm:11.0.27"
     minimizer-webpack-plugin: "npm:5.16.2"
     navigator.sendbeacon: "npm:0.0.20"
     parse5: "npm:8.1.1"
@@ -8553,13 +8537,13 @@ __metadata:
     postcss-preset-env: "npm:11.6.3"
     prettier: "npm:3.10.3"
     spdx-satisfies: "npm:6.0.1"
-    stylelint: "npm:18.2.0"
+    stylelint: "npm:18.3.0"
     stylelint-config-standard: "npm:41.1.0"
     stylelint-webpack-plugin: "npm:5.1.0"
     typescript: "npm:7.1.2"
     unfetch: "npm:5.0.0"
-    update-browserslist-db: "npm:1.4.0"
-    webpack: "npm:5.114.1"
+    update-browserslist-db: "npm:1.4.1"
+    webpack: "npm:5.114.4"
     webpack-cli: "npm:8.0.0"
     webpack-dev-server: "npm:6.4.1"
     webpack-merge: "npm:6.0.1"
@@ -8793,9 +8777,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint@npm:18.2.0":
-  version: 18.2.0
-  resolution: "stylelint@npm:18.2.0"
+"stylelint@npm:18.3.0":
+  version: 18.3.0
+  resolution: "stylelint@npm:18.3.0"
   dependencies:
     "@csstools/css-calc": "npm:^3.4.4"
     "@csstools/css-parser-algorithms": "npm:^4.0.2"
@@ -8804,13 +8788,13 @@ __metadata:
     "@csstools/media-query-list-parser": "npm:^5.0.3"
     "@csstools/selector-resolve-nested": "npm:^4.0.2"
     "@csstools/selector-specificity": "npm:^6.0.1"
-    colord: "npm:^2.13.0"
+    colord: "npm:^2.14.1"
     cosmiconfig: "npm:^10.0.1"
     css-tree: "npm:^3.2.1"
-    ignore: "npm:^7.0.14"
+    ignore: "npm:^7.0.18"
     import-meta-resolve: "npm:^4.2.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.34"
+    postcss: "npm:^8.5.35"
     postcss-safe-parser: "npm:^7.1.0"
     postcss-selector-parser: "npm:^7.2.1"
     postcss-value-parser: "npm:^4.2.0"
@@ -8818,7 +8802,7 @@ __metadata:
     write-file-atomic: "npm:^8.0.0"
   bin:
     stylelint: bin/stylelint.mjs
-  checksum: 10c0/27bac36aeeb78a6d0e48143e8efdefd2a884e311bd1db6ca850cd5c1c2e1fa4aa13f3a52eea756d752b4e43e807496728faf721d7e400c7ff3ad5391b76d3b49
+  checksum: 10c0/c4fb882a1bb5f5a0298b1a12ec41079a24b5d81bdf08aa94c75b0584809b781e72b6deed282d12c2296787ccad6a35d02318fe7a40a5f4261e82573e496c34cd
   languageName: node
   linkType: hard
 
@@ -9310,21 +9294,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"update-browserslist-db@npm:1.4.0":
-  version: 1.4.0
-  resolution: "update-browserslist-db@npm:1.4.0"
-  dependencies:
-    escalade: "npm:^3.2.0"
-    picocolors: "npm:^1.1.1"
-  peerDependencies:
-    browserslist: ">= 4.21.0"
-  bin:
-    update-browserslist-db: cli.js
-  checksum: 10c0/9ae7bb9d6c830e338e9a5b8e7d197e909467b8906df0cfcfe573da10fc96e4d5756260c3597efb00f7b5f515de5a613051b77b0dc8688d80e4c1b5c6b7ad4595
-  languageName: node
-  linkType: hard
-
-"update-browserslist-db@npm:^1.4.0":
+"update-browserslist-db@npm:1.4.1, update-browserslist-db@npm:^1.4.0":
   version: 1.4.1
   resolution: "update-browserslist-db@npm:1.4.1"
   dependencies:
@@ -9523,9 +9493,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:5.114.1":
-  version: 5.114.1
-  resolution: "webpack@npm:5.114.1"
+"webpack@npm:5.114.4":
+  version: 5.114.4
+  resolution: "webpack@npm:5.114.4"
   dependencies:
     "@types/estree": "npm:^1.0.8"
     "@types/json-schema": "npm:^7.0.15"
@@ -9548,7 +9518,7 @@ __metadata:
       optional: true
   bin:
     webpack: bin/webpack.js
-  checksum: 10c0/e98f093f2897931f13aaf5512be8edacf081ebc2ba6d5aecad56c31d15bf9a6bc21035a7a6aa98f9659c5bcd0136214654e52804f622b86a7304e4be7432da4c
+  checksum: 10c0/8945fe1e9444ad0085481c868ee142c3f1b2b5a1deff038a7afbf95585a9bef0da8781e79ab59cad9efa792c5db3e5c9a9d14edadcf6f54dda9c74aede801ff6
   languageName: node
   linkType: hard
 
