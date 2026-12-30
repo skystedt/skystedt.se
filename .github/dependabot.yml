@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
-      time: "10:00"
+      time: "09:45"
       timezone: "Europe/Stockholm"
     cooldown:
       default-days: 0
