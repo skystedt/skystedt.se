@@ -37,8 +37,7 @@ const mapVendorModuleNameToChunk = (moduleName) => {
     case 'webpack':
     case 'webpack-dev-server':
     case 'webpack-dev-middleware':
-    case 'events':
-    case 'mini-css-extract-plugin': {
+    case 'events': {
       return 'development';
     }
     case '@babel/runtime': {

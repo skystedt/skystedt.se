@@ -1,7 +1,4 @@
 // cSpell:ignore staticwebapp, corejs, subresource, caniuse
-import _HtmlInlineCssWebpackPlugin from 'html-inline-css-webpack-plugin';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
-import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import { minimatch } from 'minimatch';
 import MinimizerPlugin from 'minimizer-webpack-plugin';
 import path from 'node:path';
@@ -12,16 +9,15 @@ import RendererImplementation from '../../../src/renderers/renderer-implementati
 import BuildInfo, { browserslistBrowsers } from '../../build-info.mjs';
 import { dir, rendererPath } from '../../dir.mjs';
 import CreateFilePlugin from '../../plugins/create-file-plugin.mjs';
-import CspHashesHtmlWebpackPlugin from '../../plugins/html/csp-hashes-html-webpack-plugin.mjs';
-import DataUriFaviconHtmlWebpackPlugin from '../../plugins/html/data-uri-favicon-html-webpack-plugin.mjs';
-import MoveHookHtmlWebpackPlugin from '../../plugins/html/move-hook-html-webpack-plugin.mjs';
-import TagsHtmlWebpackPlugin from '../../plugins/html/tags-html-webpack-plugin.mjs';
+import CssImportOrderPlugin from '../../plugins/css-import-order-plugin.mjs';
+import CspHashesHtmlPlugin from '../../plugins/html/csp-hashes-html-plugin.mjs';
+import InlineCssHtmlPlugin from '../../plugins/html/inline-css-html-plugin.mjs';
+import TagsHtmlPlugin from '../../plugins/html/tags-html-plugin.mjs';
 import LicenseCheckUsePlugin from '../../plugins/license-check-use-plugin.mjs';
 import LicenseWebpackPluginWrapper from '../../plugins/license-webpack-plugin-wrapper.mjs';
 import ThrowOnAssetEmittedPlugin from '../../plugins/throw-on-asset-emitted-plugin.mjs';
 import ThrowOnNestedPackagePlugin from '../../plugins/throw-on-nested-package.mjs';
 import ThrowOnUnnamedChunkPlugin from '../../plugins/throw-on-unnamed-chunk-plugin.mjs';
-import { postcssOptions } from '../../postcss/config.mjs';
 import { cacheGroups, performanceFilter, sideEffects } from '../chunks.mjs';
 import {
   licenseAdditionals,
@@ -35,14 +31,11 @@ import {
 import csp from '../../../content-security-policy.json' with { type: 'json' };
 import staticWebApp from '../../../staticwebapp.config.template.json' with { type: 'json' };
 
-const HtmlInlineCssWebpackPlugin = /** @type {typeof _HtmlInlineCssWebpackPlugin} */ (
-  // eslint-disable-next-line jsdoc/reject-any-type
-  /** @type {any} */ (_HtmlInlineCssWebpackPlugin).default
-);
-
 /** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
-
+/** @typedef {NonNullable<Parameters<typeof webpack.html.htmlMinify>[2]>} HtmlMinifyOptions */
 /** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
+/** @typedef {HtmlMinifyOptions & TerserMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
+/** @typedef {NonNullable<ConstructorParameters<typeof MinimizerPlugin<MinifyOptions>>[0]>['minify']} Minify */
 
 /** @typedef {{ [directive: string]: string | string[] }} CspPolicy */
 let /** @type {CspPolicy | undefined} */ cspPolicy;
@@ -53,7 +46,7 @@ const cspCallback = (/** @type {CspPolicy} */ policy) => {
 const staticWebAppConfig = () => {
   const rootHeaders = staticWebApp.routes.find((route) => route.route === '/')?.headers;
   if (cspPolicy && rootHeaders) {
-    const builtPolicy = CspHashesHtmlWebpackPlugin.buildPolicy(cspPolicy);
+    const builtPolicy = CspHashesHtmlPlugin.buildPolicy(cspPolicy);
     rootHeaders['Content-Security-Policy'] = builtPolicy;
   }
   return staticWebApp;
@@ -63,8 +56,17 @@ const staticWebAppConfig = () => {
 export default {
   name: 'modern',
   target: 'browserslist:modern',
+  experiments: {
+    html: true,
+    css: true
+  },
+  entry: {
+    index: path.resolve(dir.src, 'index.html') // the scripts are added by TagsHtmlPlugin, webpack would make scripts in the html depend on each other
+  },
   output: {
     filename: '[name].[contenthash].mjs',
+    htmlFilename: '[name].html',
+    copy: [path.resolve(dir.src, 'favicon.ico')], // for browsers that don't use the inlined icon in the html
     path: dir.dist,
     publicPath: '',
     module: false, // using modules will force use of import() for loading child scripts, which does not support SRI/integrity
@@ -86,25 +88,32 @@ export default {
     },
     minimizer: [
       new MinimizerPlugin({
-        test: [/\.m?js$/i, /\.css$/i],
-        minify: [MinimizerPlugin.terserMinify, webpack.css.cssMinify],
+        test: [/\.html$/i, /\.m?js$/i, /\.css$/i],
         extractComments: false, // don't extract comments to a separate LICENSE file, license-webpack-plugin handles licenses
-        minimizerOptions: [
-          /** @type {TerserMinifyOptions} */
-          ({
-            /* terser */
-            module: true,
-            format: {
-              comments: false, // don't include comments in the output
-              preamble: licensePreamble
+        minify: /** @type {Minify} */ ([
+          {
+            implementation: webpack.html.htmlMinify,
+            options: {
+              collapseWhitespace: 'smart'
             }
-          }),
-          /** @type {CssMinifyOptions} */
-          ({
-            /* webpack css */
-            environment: { browsers: browserslistBrowsers('all') }
-          })
-        ]
+          },
+          {
+            implementation: MinimizerPlugin.terserMinify,
+            options: {
+              module: true,
+              format: {
+                comments: false, // don't include comments in the output
+                preamble: licensePreamble
+              }
+            }
+          },
+          {
+            implementation: webpack.css.cssMinify, // also used for inline styles in the html
+            options: {
+              environment: { browsers: browserslistBrowsers('all') }
+            }
+          }
+        ])
       })
     ],
     realContentHash: true,
@@ -156,21 +165,8 @@ export default {
         }
       },
       {
-        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        test: /\.(png|svg|jpg|jpeg|gif|ico)$/i,
         type: 'asset/inline'
-      },
-      {
-        test: /\.css$/i,
-        use: [
-          MiniCssExtractPlugin.loader,
-          'css-loader',
-          {
-            loader: 'postcss-loader',
-            options: {
-              postcssOptions
-            }
-          }
-        ]
       }
     ]
   },
@@ -189,19 +185,22 @@ export default {
     new LicenseCheckUsePlugin(licenseAllowed.used, licenseOverrides.licenses, (name, version, licenseId) => {
       BuildInfo.instance.addLicense('used', name, version, licenseId);
     }),
-    new HtmlWebpackPlugin({
-      template: path.resolve(dir.src, 'index.html'),
-      favicon: path.resolve(dir.src, 'favicon.ico'),
-      scriptLoading: 'module',
-      minify: 'auto' // auto minifies in production but not development, don't use minimizer-webpack-plugin to minify html, since the html hasn't yet been emitted when it runs
-    }),
-    new MoveHookHtmlWebpackPlugin(), // Required for CSP
-    new TagsHtmlWebpackPlugin({
+    new TagsHtmlPlugin({
       files: {
         includeCompiledAssets: true,
         extraFileDirectories: [path.resolve(dir.dist_legacy)]
       },
       tags: [
+        {
+          path: 'app.*.mjs',
+          tag: 'script',
+          attributes: { type: 'module' }
+        },
+        {
+          path: 'development.*.mjs', // only in development, webpack-dev-server client which the app entrypoint depends on
+          tag: 'script',
+          attributes: { type: 'module' }
+        },
         {
           path: 'game.*.mjs',
           tag: 'link',
@@ -213,9 +212,9 @@ export default {
           attributes: { rel: 'preload', as: 'script', crossorigin: 'anonymous' } // Don't use webpackPreload/Prefetch, since we don't want webpack to also load it if we add it to the html
         },
         {
-          path: 'insights.*.*js',
+          path: 'insights.*.mjs',
           tag: 'script',
-          attributes: { async: true }
+          attributes: { type: 'module', async: true }
         },
         {
           path: 'legacy/insights.*.js',
@@ -239,16 +238,13 @@ export default {
         }
       ]
     }),
-    new DataUriFaviconHtmlWebpackPlugin(),
-    new MiniCssExtractPlugin({
-      filename: '[name].[contenthash].css'
-    }),
-    new HtmlInlineCssWebpackPlugin(),
+    new CssImportOrderPlugin(),
+    new InlineCssHtmlPlugin(),
     new SubresourceIntegrityPlugin({
       enabled: 'auto',
       hashFuncNames: ['sha384']
     }),
-    new CspHashesHtmlWebpackPlugin(csp, {
+    new CspHashesHtmlPlugin(csp, {
       hashAlgorithm: 'sha384',
       metaTag: false, // uses callback to capture CSP and writes it to staticwebapp.config.json
       ignore: {
@@ -260,8 +256,7 @@ export default {
       ['browserslist', 'caniuse-lite'],
       ['webpack', 'browserslist', 'caniuse-lite'],
       ['@babel/helper-compilation-targets', 'browserslist', 'caniuse-lite'],
-      ['@babel/preset-env', 'browserslist', 'caniuse-lite'],
-      ['postcss-preset-env', 'browserslist', 'caniuse-lite']
+      ['@babel/preset-env', 'browserslist', 'caniuse-lite']
     ]),
     new ThrowOnUnnamedChunkPlugin(),
     new ThrowOnAssetEmittedPlugin('polyfills.*.mjs'), // if an error is thrown by this, enable debug in BabelOptions to check what rules are causing it

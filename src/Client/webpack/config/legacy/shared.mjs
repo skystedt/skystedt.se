@@ -16,8 +16,9 @@ import {
 } from '../licenses.mjs';
 
 /** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
-
 /** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
+/** @typedef {TerserMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
+/** @typedef {NonNullable<ConstructorParameters<typeof MinimizerPlugin<MinifyOptions>>[0]>['minify']} Minify */
 
 /** @type {webpack.Configuration} */
 export default {
@@ -41,24 +42,25 @@ export default {
     minimizer: [
       new MinimizerPlugin({
         test: [/\.m?js$/i, /\.css$/i],
-        minify: [MinimizerPlugin.terserMinify, webpack.css.cssMinify],
         extractComments: false, // don't extract comments to a separate LICENSE file, license-webpack-plugin handles licenses
-        minimizerOptions: [
-          /** @type {TerserMinifyOptions} */
-          ({
-            /* terser */
-            module: false,
-            format: {
-              comments: false, // don't include comments in the output
-              preamble: licensePreamble
+        minify: /** @type {Minify} */ ([
+          {
+            implementation: MinimizerPlugin.terserMinify,
+            options: {
+              module: false,
+              format: {
+                comments: false, // don't include comments in the output
+                preamble: licensePreamble
+              }
             }
-          }),
-          /** @type {CssMinifyOptions} */
-          ({
-            /* webpack css */
-            environment: { browsers: browserslistBrowsers('all') }
-          })
-        ]
+          },
+          {
+            implementation: webpack.css.cssMinify,
+            options: {
+              environment: { browsers: browserslistBrowsers('all') }
+            }
+          }
+        ])
       })
     ],
     realContentHash: true,

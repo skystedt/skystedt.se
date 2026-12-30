@@ -1,4 +1,3 @@
-import HtmlWebpackPlugin from 'html-webpack-plugin';
 import { minimatch } from 'minimatch';
 import crypto from 'node:crypto';
 import { parse } from 'parse5';
@@ -39,7 +38,7 @@ const STRICT_DYNAMIC = "'strict-dynamic'";
 
 // Plugin for adding a Content Security Policy (CSP) meta tag, without modifying the HTML
 // Existing plugins like for this are destructive, they modify the HTML (e.g. by using Cheerio)
-export default class CspHashesHtmlWebpackPlugin {
+export default class CspHashesHtmlPlugin {
   /** @type {Policy} */
   #policy;
   /** @type {Options} */
@@ -76,24 +75,19 @@ export default class CspHashesHtmlWebpackPlugin {
 
   /** @param {webpack.Compiler} compiler */
   apply(compiler) {
-    compiler.hooks.compilation.tap(CspHashesHtmlWebpackPlugin.name, (compilation) => {
-      HtmlWebpackPlugin.getHooks(compilation).alterAssetTags.tapPromise(
-        CspHashesHtmlWebpackPlugin.name,
-        async (data) => {
-          if (this.#options.metaTag !== false) {
-            const metaTag = this.#createMetaTag();
-            data.assetTags.meta.unshift(metaTag); // Insert first
-          }
-          return data;
-        }
-      );
+    compiler.hooks.thisCompilation.tap(CspHashesHtmlPlugin.name, (compilation) => {
+      const hooks = webpack.html.HtmlModulesPlugin.getCompilationHooks(compilation);
+      if (this.#options.metaTag !== false) {
+        const metaTag = { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: '' } };
+        hooks.injectTags.tap(CspHashesHtmlPlugin.name, (tags) => [metaTag, ...tags]); // Insert first
+      }
 
       // Hook into after assets are injected into the html
       // Since we need to check both assets and html
       // We might as well check when the assets have been injected and only check the html
-      // Which will also catch changes that plugins inject late in the process (for example 'html-inline-css-webpack-plugin')
-      HtmlWebpackPlugin.getHooks(compilation).beforeEmit.tapPromise(CspHashesHtmlWebpackPlugin.name, async (data) => {
-        const tagsFromHtml = this.#getTagsFromHtml(data.html);
+      // Which will also catch changes that plugins inject late in the process
+      hooks.transformHtml.tap(CspHashesHtmlPlugin.name, (html) => {
+        const tagsFromHtml = this.#getTagsFromHtml(html);
         const tags = this.#filterTags(tagsFromHtml);
         this.#addLocalSources(compilation, tags);
         this.#calculateIntegrityHashes(tags);
@@ -101,25 +95,9 @@ export default class CspHashesHtmlWebpackPlugin {
         this.#reorderPolicy(policy);
         policy = this.#options.callback?.(policy) ?? policy;
         const builtPolicy = this.#buildMetaTagPolicy(policy);
-        data.html = this.#setPolicyInMetaTag(data.html, builtPolicy);
-        return data;
+        return this.#setPolicyInMetaTag(html, builtPolicy);
       });
     });
-  }
-
-  /** @returns {HtmlWebpackPlugin.HtmlTagObject} */
-  #createMetaTag() {
-    return {
-      tagName: 'meta',
-      voidTag: true,
-      attributes: {
-        'http-equiv': 'Content-Security-Policy',
-        content: ''
-      },
-      meta: {
-        plugin: CspHashesHtmlWebpackPlugin.name
-      }
-    };
   }
 
   /**
@@ -240,7 +218,7 @@ export default class CspHashesHtmlWebpackPlugin {
   #calculateIntegrityHashes(tags) {
     for (const tag of tags) {
       if (tag.html) {
-        tag.integrity = CspHashesHtmlWebpackPlugin.#hash(this.#options.hashAlgorithm, /** @type {string} */ (tag.html));
+        tag.integrity = CspHashesHtmlPlugin.#hash(this.#options.hashAlgorithm, /** @type {string} */ (tag.html));
       }
     }
   }
@@ -284,7 +262,7 @@ export default class CspHashesHtmlWebpackPlugin {
       'report-uri': _, // Not allowed in <meta> tag
       ...metaTagPolicy
     } = policy;
-    return CspHashesHtmlWebpackPlugin.buildPolicy(metaTagPolicy);
+    return CspHashesHtmlPlugin.buildPolicy(metaTagPolicy);
   }
 
   /**
