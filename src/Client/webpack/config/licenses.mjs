@@ -43,8 +43,7 @@ export const licenseAdditionals = {
 /** @type {LicenseOverrides} */
 export const licenseOverrides = {
   licenses: {
-    'unfetch-polyfill': unfetch.license,
-    'ignore-loader': 'MIT' // No license field in package.json, the LICENSE file is MIT
+    'unfetch-polyfill': unfetch.license
   },
   files: {
     'unfetch-polyfill': { module: '.', file: 'LICENSE.md' },
