@@ -15,9 +15,9 @@ import {
   licensePreamble
 } from '../licenses.mjs';
 
-/** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
+/** @typedef {NonNullable<Parameters<typeof webpack.javascript.jsMinify>[2]>} JsMinifyOptions */
 /** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
-/** @typedef {TerserMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
+/** @typedef {JsMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
 /** @typedef {NonNullable<ConstructorParameters<typeof MinimizerPlugin<MinifyOptions>>[0]>['minify']} Minify */
 
 /** @type {webpack.Configuration} */
@@ -45,7 +45,7 @@ export default {
         extractComments: false, // don't extract comments to a separate LICENSE file, license-webpack-plugin handles licenses
         minify: /** @type {Minify} */ ([
           {
-            implementation: MinimizerPlugin.terserMinify,
+            implementation: webpack.javascript.jsMinify,
             options: {
               module: false,
               format: {
@@ -109,8 +109,9 @@ export default {
         type: 'asset/inline'
       },
       {
+        // css is only used in modern, imports without side effects are removed
         test: /\.css$/i,
-        use: 'ignore-loader'
+        sideEffects: false
       }
     ]
   },

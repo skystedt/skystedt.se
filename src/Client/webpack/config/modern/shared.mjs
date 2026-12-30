@@ -31,10 +31,10 @@ import {
 import csp from '../../../content-security-policy.json' with { type: 'json' };
 import staticWebApp from '../../../staticwebapp.config.template.json' with { type: 'json' };
 
-/** @import { MinifyOptions as TerserMinifyOptions } from 'terser' */
 /** @typedef {NonNullable<Parameters<typeof webpack.html.htmlMinify>[2]>} HtmlMinifyOptions */
+/** @typedef {NonNullable<Parameters<typeof webpack.javascript.jsMinify>[2]>} JsMinifyOptions */
 /** @typedef {NonNullable<Parameters<typeof webpack.css.cssMinify>[2]>} CssMinifyOptions */
-/** @typedef {HtmlMinifyOptions & TerserMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
+/** @typedef {HtmlMinifyOptions & JsMinifyOptions & CssMinifyOptions} MinifyOptions */ // The types of MinimizerPlugin only support one type of options, shared by all minimizers
 /** @typedef {NonNullable<ConstructorParameters<typeof MinimizerPlugin<MinifyOptions>>[0]>['minify']} Minify */
 
 /** @typedef {{ [directive: string]: string | string[] }} CspPolicy */
@@ -98,7 +98,7 @@ export default {
             }
           },
           {
-            implementation: MinimizerPlugin.terserMinify,
+            implementation: webpack.javascript.jsMinify,
             options: {
               module: true,
               format: {

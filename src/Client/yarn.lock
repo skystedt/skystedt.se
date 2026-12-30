@@ -4960,13 +4960,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore-loader@npm:0.1.2":
-  version: 0.1.2
-  resolution: "ignore-loader@npm:0.1.2"
-  checksum: 10c0/0ba7f0fbcd4d796e68cc05723279b662dea32f229f5912c6ce4fbcc5a50f592d2b6f32baaf047b47b24dccdfdc9faf2db504b48cb6eb886a4969bfc293739cab
-  languageName: node
-  linkType: hard
-
 "ignore-walk@npm:^9.0.1":
   version: 9.0.1
   resolution: "ignore-walk@npm:9.0.1"
@@ -6765,7 +6758,6 @@ __metadata:
     eslint-plugin-unicorn: "npm:81.0.2"
     eslint-webpack-plugin: "npm:6.0.0"
     globals: "npm:17.15.1"
-    ignore-loader: "npm:0.1.2"
     license-webpack-plugin: "npm:4.0.2"
     minimatch: "npm:11.0.31"
     minimizer-webpack-plugin: "npm:5.16.3"
