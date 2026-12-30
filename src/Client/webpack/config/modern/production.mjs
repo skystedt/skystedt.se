@@ -6,6 +6,7 @@ import BuildInfo from '../../build-info.mjs';
 import { dir } from '../../dir.mjs';
 import ColorLoggerPlugin from '../../plugins/color-logger-plugin.mjs';
 import ColorProgressPlugin from '../../plugins/color-progress-plugin.mjs';
+import IntegrityHtmlPlugin from '../../plugins/html/integrity-html-plugin.mjs';
 import PostCompilationPrintPlugin from '../../plugins/post-compilation-print-plugin.mjs';
 
 /** @type {webpack.Configuration} */
@@ -24,6 +25,7 @@ export default {
     }),
     new ColorLoggerPlugin('modern', true),
     new ColorProgressPlugin('modern', true),
+    new IntegrityHtmlPlugin('sha384'), // SubresourceIntegrityPlugin only handles chunks that are loaded in runtime
     new StylelintPlugin({
       extensions: '.css',
       failOnError: true,

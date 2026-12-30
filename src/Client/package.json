@@ -38,9 +38,6 @@
     "babel-plugin-polyfill-corejs3": "1.0.0",
     "browserslist": "4.30.0",
     "bytes": "3.1.2",
-    "css-loader": "7.1.5",
-    "datauri": "4.1.0",
-    "diff": "10.0.1",
     "enhanced-resolve": "5.27.3",
     "eslint": "10.17.0",
     "eslint-config-airbnb-base": "15.0.0",
@@ -56,20 +53,12 @@
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-webpack-plugin": "6.0.0",
     "globals": "17.15.1",
-    "html-inline-css-webpack-plugin": "1.11.2",
-    "html-webpack-plugin": "5.6.8",
     "ignore-loader": "0.1.2",
     "license-webpack-plugin": "4.0.2",
-    "mini-css-extract-plugin": "2.10.2",
     "minimatch": "11.0.27",
     "minimizer-webpack-plugin": "5.16.2",
     "parse5": "8.1.1",
     "picocolors": "1.1.1",
-    "postcss": "8.5.35",
-    "postcss-load-config": "6.0.1",
-    "postcss-loader": "8.2.2",
-    "postcss-merge-rules": "9.1.5",
-    "postcss-preset-env": "11.6.3",
     "prettier": "3.10.3",
     "spdx-satisfies": "6.0.1",
     "stylelint": "18.3.0",
@@ -101,9 +90,6 @@
     }
   },
   "resolutions": {
-    "datauri/image-size": "2.x",
-    "@npmcli/arborist/minimatch": "11.x",
-    "renderkid/css-select": "7.x",
-    "renderkid/htmlparser2": "12.x"
+    "@npmcli/arborist/minimatch": "11.x"
   }
 }

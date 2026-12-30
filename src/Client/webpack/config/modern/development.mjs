@@ -7,9 +7,9 @@ import { dir } from '../../dir.mjs';
 import BrowserslistUpdatePlugin from '../../plugins/browserslist-update-plugin.mjs';
 import ColorLoggerPlugin from '../../plugins/color-logger-plugin.mjs';
 import ColorProgressPlugin from '../../plugins/color-progress-plugin.mjs';
-import AddInlineStylesHtmlWebpackPlugin from '../../plugins/html/add-inline-styles-html-webpack-plugin.mjs';
-import CspHashesHtmlWebpackPlugin from '../../plugins/html/csp-hashes-html-webpack-plugin.mjs';
-import PostProcessHtmlWebpackPlugin from '../../plugins/html/post-process-html-webpack-plugin.mjs';
+import AddInlineStylesHtmlPlugin from '../../plugins/html/add-inline-styles-html-plugin.mjs';
+import CspHashesHtmlPlugin from '../../plugins/html/csp-hashes-html-plugin.mjs';
+import PostProcessHtmlPlugin from '../../plugins/html/post-process-html-plugin.mjs';
 
 import csp from '../../../content-security-policy.json' with { type: 'json' };
 
@@ -88,7 +88,7 @@ export default {
     new ColorProgressPlugin('modern', false),
     new BrowserslistUpdatePlugin(dir.node_modules),
     // CSP is added again for development, but as a meta tag instead
-    new CspHashesHtmlWebpackPlugin(csp, {
+    new CspHashesHtmlPlugin(csp, {
       hashAlgorithm: 'sha384',
       metaTag: true,
       ignore: {
@@ -96,9 +96,8 @@ export default {
       },
       callback: cspCallback
     }),
-    new AddInlineStylesHtmlWebpackPlugin('#webpack-dev-server-client-overlay { pointer-events: auto }'),
-    new PostProcessHtmlWebpackPlugin({
-      insertNewLines: true,
+    new AddInlineStylesHtmlPlugin('#webpack-dev-server-client-overlay { pointer-events: auto }'),
+    new PostProcessHtmlPlugin({
       headIndentation: ' '.repeat(4)
     }),
     new ESLintPlugin({
