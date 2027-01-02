@@ -6775,7 +6775,7 @@ __metadata:
     update-browserslist-db: "npm:1.4.1"
     webpack: "npm:5.114.5"
     webpack-cli: "npm:8.0.0"
-    webpack-dev-server: "npm:6.4.1"
+    webpack-dev-server: "npm:6.5.0"
     webpack-merge: "npm:6.0.1"
     webpack-subresource-integrity: "npm:5.1.0"
   dependenciesMeta:
@@ -7617,9 +7617,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-dev-middleware@npm:^8.8.0":
-  version: 8.9.1
-  resolution: "webpack-dev-middleware@npm:8.9.1"
+"webpack-dev-middleware@npm:^8.10.0":
+  version: 8.10.1
+  resolution: "webpack-dev-middleware@npm:8.10.1"
   dependencies:
     memfs: "npm:^4.68.2"
     mime-db: "npm:^1.54.0"
@@ -7633,13 +7633,13 @@ __metadata:
   peerDependenciesMeta:
     webpack:
       optional: true
-  checksum: 10c0/2d21dc4f46074d60f19717b81121c3036faf15b324844e1fdcb1854bbdfaf91e48485bac1b5fa97b1723fe819f7715541542766eff342821f35b166b3c5276b1
+  checksum: 10c0/768a452d340ce52d8c1dc20a06f2435c62e151447a6c5d851c13f2684b7ccab31ad25e238f2b9424edbe4ead4be6514ce7508a06a4f4b862656a5448669615e8
   languageName: node
   linkType: hard
 
-"webpack-dev-server@npm:6.4.1":
-  version: 6.4.1
-  resolution: "webpack-dev-server@npm:6.4.1"
+"webpack-dev-server@npm:6.5.0":
+  version: 6.5.0
+  resolution: "webpack-dev-server@npm:6.5.0"
   dependencies:
     "@types/connect-history-api-fallback": "npm:^1.5.4"
     "@types/express": "npm:^5.0.6"
@@ -7659,7 +7659,7 @@ __metadata:
     schema-utils: "npm:^4.8.6"
     serve-index: "npm:^1.9.2"
     watchpack: "npm:^2.8.0"
-    webpack-dev-middleware: "npm:^8.8.0"
+    webpack-dev-middleware: "npm:^8.10.0"
     ws: "npm:^8.23.1"
   peerDependencies:
     webpack: ^5.101.0
@@ -7670,7 +7670,7 @@ __metadata:
       optional: true
   bin:
     webpack-dev-server: bin/webpack-dev-server.js
-  checksum: 10c0/258de7b15b893ee3f33062f8d8cda8c9a8591fc25f30b69e2accaac47e5d592287ce6d7c82227f5cb0ea96b30ef38ab365f4f2a32fae7408c1ba6cf3dc782c77
+  checksum: 10c0/1f1cc318f023053ad5b6269378fc095a774de22e6139d206d1993cf3d16b8792cb217498e85afcfcef6428987fcead1d28b03bdd2eb3c950fa1c4b5b3236c0c9
   languageName: node
   linkType: hard
 

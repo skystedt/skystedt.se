@@ -32,6 +32,12 @@ export default class TagsHtmlPlugin {
 
   /** @param {webpack.Compiler} compiler */
   apply(compiler) {
+    // webpack adds a script to pages without one in their html, to run what RuntimeEntryPlugin adds (webpack-dev-server client)
+    // pages get their scripts from tags instead, and the entries behind those already run it
+    compiler.hooks.finishMake.tap({ name: TagsHtmlPlugin.name, stage: -1 }, (compilation) => {
+      webpack.RuntimeEntryPlugin.getRuntimeEntries(compilation).length = 0;
+    });
+
     compiler.hooks.thisCompilation.tap(TagsHtmlPlugin.name, (compilation) => {
       const hooks = webpack.html.HtmlModulesPlugin.getCompilationHooks(compilation);
       hooks.injectTags.tapPromise(TagsHtmlPlugin.name, async (tags, { outputName }) => {
