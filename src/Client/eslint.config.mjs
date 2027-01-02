@@ -322,11 +322,13 @@ export default [
     name: 'overrides/prettier/recommended'
   },
   {
-    // eslint-config-prettier disables curly, but the "all" option is documented as safe with prettier
+    // eslint-config-prettier disables these, but they are documented as safe with prettier
     // https://github.com/prettier/eslint-config-prettier/blob/main/README.md#curly
+    // https://github.com/prettier/eslint-config-prettier/blob/main/README.md#importnewline-after-import
     name: 'overrides/prettier/specific',
     rules: {
-      curly: ['error', 'all']
+      curly: ['error', 'all'],
+      'import-x/newline-after-import': 'error'
     }
   }
 ];
